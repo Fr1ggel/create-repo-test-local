@@ -1,0 +1,23 @@
+<h1>Wir verwenden Django Python</h1>
+
+<p>
+    Innerhalb von &lbrace;&lbrace; &lt;Object&gt; &rbrace;&rbrace;
+    können wir auf ein Objekt zugreifen
+</p>
+<p style="color: blue; border: 3mm dashed lime; width: 200px; text-align: center;">
+    {{ py_object }}
+</p>
+
+<p>
+    Schleifen und Anweisungen werden in &lbrace;&percnt; &lt;Anweisung&gt; &percnt;&rbrace;
+    geschrieben <br>
+    Jedoch wird am Ende, z.B. bei einer for-Schleife ein &lbrace;&percnt; &lt;endfor&gt; &percnt;&rbrace;
+    notwendig!
+</p>
+
+<p style="color: blue; border: 3mm dashed purple; width: 200px; text-align: center;">
+    Unsere for-Schleifen Ergebnis:
+    {% for i in py_list %}
+        {{ forloop.counter }}. Loop: {{ i }} <br>
+    {% endfor %}
+</p>

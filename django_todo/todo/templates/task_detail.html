@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block headline %}Aufgabendetails{% endblock %}
+
+{% block content %}
+<p>Titel: {{ task.title }}</p>
+<p>Status: {% if task.completed %}Erledigt{% else %}Offen{% endif %}</p>
+<a href="{% url 'toggle_task' task.id %}">
+    {% if task.completed %}Als offen markieren{% else %}Als erledigt markieren{% endif %}
+</a>
+{% endblock %}

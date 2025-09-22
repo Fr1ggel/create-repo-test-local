@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block headline %}Meine Aufgaben{% endblock %}
+
+{% block content %}
+<p>Offene Aufgaben: {{ open_count }}</p>
+<ul>
+    {% for task in tasks %}
+        <li>
+            <a href="{% url 'task_detail' task.id %}">
+                {{ task.title }}
+            </a>
+            {% if task.completed %}
+                ☑ <a href="{% url 'toggle_task' task.id %}">[Als offen markieren]</a>
+            {% else %}
+                ✖ <a href="{% url 'toggle_task' task.id %}">[Erledigt]</a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>Keine Aufgaben vorhanden</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'add_task' %}">Neue Aufgabe hinzufügen</a>
+{% endblock %}
